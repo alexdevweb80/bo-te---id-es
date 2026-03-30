@@ -1,0 +1,367 @@
+:root {
+    --primary-color: #e63946;
+    --secondary-color: #f1faee;
+    --accent-color: #ff9f1c;
+    --bg-dark: #121212;
+    --glass-bg: rgba(20, 20, 20, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-color: #ffffff;
+    --text-muted: #b0b0b0;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Smoke Container & Animation */
+#smoke-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.smoke-particle {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(230, 230, 230, 0.12) 0%, rgba(100, 100, 100, 0) 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: drift linear infinite;
+    mix-blend-mode: screen;
+}
+
+@keyframes drift {
+    0% { transform: translateY(110vh) translateX(-10%) rotate(0deg) scale(1); opacity: 0; }
+    20% { opacity: 0.5; }
+    50% { transform: translateY(50vh) translateX(5%) rotate(180deg) scale(1.5); opacity: 0.3; }
+    100% { transform: translateY(-20vh) translateX(-5%) rotate(360deg) scale(2.5); opacity: 0; }
+}
+
+/* Fire Particle System (Embers/Sparks) */
+#fire-overlay {
+    position: fixed;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fire-particle {
+    position: absolute;
+    background: radial-gradient(circle, #ffca3a 0%, #ff595e 50%, transparent 100%);
+    border-radius: 50%;
+    filter: blur(1px);
+    box-shadow: 0 0 10px #ff595e, 0 0 20px #ffca3a;
+    animation: rise-and-fade var(--duration) ease-out infinite;
+    opacity: 0;
+}
+
+@keyframes rise-and-fade {
+    0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(10vh) scale(1.5) rotate(180deg); opacity: 0; }
+}
+
+/* Fire Base Glow */
+.fire-bottom-glow {
+    position: fixed;
+    bottom: -20px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(0deg, rgba(230, 57, 70, 0.4) 0%, transparent 100%);
+    z-index: 4;
+    filter: blur(20px);
+}
+
+/* Emergency Siren (Gyrophare) */
+#siren-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+}
+
+.siren {
+    flex: 1;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+.siren.blue {
+    background: radial-gradient(circle at top left, rgba(0, 119, 182, 0.4) 0%, transparent 70%);
+    animation: strobe-blue 2s infinite;
+}
+
+.siren.red {
+    background: radial-gradient(circle at top right, rgba(230, 57, 70, 0.4) 0%, transparent 70%);
+    animation: strobe-red 2s infinite;
+}
+
+@keyframes strobe-blue {
+    0%, 45%, 55%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+@keyframes strobe-red {
+    0%, 5%, 95%, 100% { opacity: 1; }
+    10%, 90% { opacity: 0; }
+}
+
+#fire-glow {
+    position: fixed;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150vw;
+    height: 400px;
+    background: radial-gradient(circle, rgba(230, 57, 70, 0.5) 0%, transparent 70%);
+    z-index: 2;
+    pointer-events: none;
+    animation: ambient-glow 3s ease-in-out infinite;
+}
+
+@keyframes ambient-glow {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+    50% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
+}
+
+/* Layout */
+.hero {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 650px;
+    padding: 40px 0;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo-container {
+    margin-bottom: 20px;
+}
+
+.app-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+    transition: transform var(--transition-speed);
+}
+
+.app-logo:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+h1 span {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(230, 57, 70, 0.8);
+}
+
+.header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+/* Form Styles */
+.suggestion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+input, textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: white;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all var(--transition-speed);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(230, 57, 70, 0.3);
+}
+
+::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Button with Fire Effect */
+.fire-btn {
+    position: relative;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary-color);
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s;
+    margin-top: 10px;
+}
+
+.fire-btn:hover {
+    transform: translateY(-2px);
+    background: #f7253b;
+}
+
+.fire-btn:active {
+    transform: translateY(1px);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(255, 159, 28, 0.5) 0%, rgba(230, 57, 70, 0) 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+}
+
+/* Status Message */
+.status-message {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.status-message.success {
+    background: rgba(40, 167, 69, 0.2);
+    border: 1px solid #28a745;
+    color: #4cd137;
+}
+
+.status-message.error {
+    background: rgba(220, 53, 69, 0.2);
+    border: 1px solid #dc3545;
+    color: #ff7675;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsiveness */
+@media (max-width: 600px) {
+    .input-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .glass-card {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .header p {
+        width: 100%;
+        font-size: 0.9rem;
+    }
+}
